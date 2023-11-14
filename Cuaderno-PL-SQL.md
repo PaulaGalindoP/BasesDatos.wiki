@@ -52,6 +52,28 @@ Esta consulta utiliza JOIN para combinar las tablas ReservaPLSQL, ClientePLSQL y
 Esta consulta utiliza un LEFT JOIN para incluir todos los clientes de la tabla ClientePLSQL incluso si no tienen correspondencia en la tabla ReservaPLSQL, se seleccionan todas las columnas de la tabla ClientePLSQL y se aplica un filtro (WHERE) para incluir solo los clientes que no tienen una reserva correspondiente (R.id_reserva IS NULL). El resultado arrojado es un total de 7 registros de clientes que no ha realizado ninguna reserva.
 
 
+# Agregación y Agrupamiento:
+16. Contar cuántos autos hay de cada marca en la tabla "Auto". `SELECT marca, COUNT(*) as cantidad_autos FROM AutoPLSQL GROUP BY marca;`
+
+Esta consulta utiliza la función de agregación COUNT(*) para contar el número de autos de cada marca y se agrupa por la columna marca para obtener la cuenta por cada marca. el resultado arroja un total de 613 registros que corresponden a la cantidad de autos y el total por cada marca. 
+
+17. Calcular la duración promedio de los alquileres. `SELECT AVG(TO_NUMBER(FECHA_FIN - FECHA_INICIO)) AS DURACION_PROMEDIO_EN_DIAS FROM AlquilerPLSQL;`
+
+Esta consulta utiliza la función TO_NUMBER para convertir el resultado de la resta de fechas (FECHA_FIN - FECHA_INICIO) en un número que representa la diferencia en días. Luego, se calcula el promedio de estas diferencias. El resultado arrojado se almacena en la columna resultante que se llama DURACION_PROMEDIO_EN_DIAS y registró un valor de 17.65 días en promedio.
+
+18. Mostrar el número total de reservas realizadas en cada sucursal. `SELECT S.id_sucursal, S.nombre, COUNT(*) as total_reservas FROM SucursalPLSQL S JOIN ReservaPLSQL R ON S.id_sucursal = R.id_sucursal GROUP BY S.id_sucursal, S.nombre;`
+
+Esta consulta utiliza JOIN para combinar las tablas SucursalPLSQL y ReservaPLSQL y se agrupa por la identificación de sucursal (id_sucursal) y se cuenta el número total de reservas para cada sucursal. El resultado arrojado es un total de 322 registros con las cantidad de reservas realizadas en cada sucursal.
+
+19. Encontrar el cliente que ha realizado la mayor cantidad de alquileres. `SELECT C.id_cliente, C.nombre, COUNT(A.id_alquiler) AS cantidad_alquileres FROM ClientePLSQL C JOIN AlquilerPLSQL A ON C.id_cliente = A.id_cliente GROUP BY C.id_cliente, C.nombre ORDER BY cantidad_alquileres DESC FETCH FIRST 1 ROW ONLY;`
+
+Esta consulta utiliza una combinación de JOIN para unir las tablas ClientePLSQL y AlquilerPLSQL según la clave primaria y foránea, y GROUP BY para agrupar los resultados por cliente. La función de agregación COUNT cuenta el número de alquileres para cada cliente. La condición ORDER BY cantidad_alquileres DESC ordena los resultados en orden descendente según la cantidad de alquileres, y FETCH FIRST 1 ROW ONLY devuelve solo la primera fila, que es el cliente con la mayor cantidad de alquileres. el resultado arrojo que el cliente que ha realizado mayor cantidad de alquileres es Jill Sanford con un total de 4 alquileres. 
+
+20. Calcular el promedio de años de los autos en la tabla "Auto". `SELECT AVG(ano) as promedio_anos FROM AutoPLSQL;`
+
+Esta consulta utiliza la función de agregación AVG para calcular el promedio de los años de los autos en la tabla AutoPLSQL. El resultado arrojo que el promedio de años de los autos es de 2006,26; quiere decir los carros en promedio son modelo 2006.
+
+
 
 
 
