@@ -73,6 +73,28 @@ Esta consulta utiliza una combinación de JOIN para unir las tablas ClientePLSQL
 
 Esta consulta utiliza la función de agregación AVG para calcular el promedio de los años de los autos en la tabla AutoPLSQL. El resultado arrojo que el promedio de años de los autos es de 2006,26; quiere decir los carros en promedio son modelo 2006.
 
+# Subconsultas:
+21. Mostrar los clientes que han realizado al menos una reserva. `SELECT id_cliente, nombre FROM ClientePLSQL WHERE id_cliente IN (SELECT DISTINCT id_cliente FROM ReservaPLSQL);`
+
+Esta consulta utiliza una subconsulta para encontrar los id_cliente distintos de la tabla ReservaPLSQL y luego selecciona los clientes correspondientes de la tabla ClientePLSQL. El resultado arroja  un total 604 registros que corresponden a clientes que han realizado al menos una reserva.
+
+22. Mostrar los autos que no han sido alquilados aún. `SELECT id_auto, marca, modelo FROM AutoPLSQL WHERE id_auto NOT IN (SELECT DISTINCT id_auto FROM AlquilerPLSQL);`
+
+Esta consulta utiliza una subconsulta para encontrar los id_auto distintos de la tabla AlquilerPLSQL y luego selecciona los autos correspondientes de la tabla AutoPLSQL que no han sido alquilados aún. El resultado arroja un total de 361 registros que corresponden a los autos que no han sido alquilados aun. 
+
+23. Encontrar los clientes que han alquilado el mismo auto más de una vez. SELECT id_cliente, nombre FROM ClientePLSQL WHERE id_cliente IN (SELECT id_cliente FROM AlquilerPLSQL GROUP BY id_cliente, id_auto HAVING COUNT(id_alquiler) > 1);
+
+Esta consulta utiliza una subconsulta con GROUP BY y HAVING para encontrar los id_cliente que han alquilado el mismo auto más de una vez en la tabla AlquilerPLSQL. El resultado arrojado es que ningún cliente ha alquilado el mismo auto más de una vez. 
+
+24. Mostrar los clientes que han realizado alquileres en la misma ciudad en la que viven. `SELECT C.ID_CLIENTE, C.NOMBRE, C.CIUDAD_RESIDENCIA, S.CIUDAD AS CIUDAD_ALQUILA FROM ( SELECT C.ID_CLIENTE, C.NOMBRE, SUBSTR(C.DIRECCION, 1, INSTR(C.DIRECCION, ',') - 1) AS CIUDAD_RESIDENCIA FROM CLIENTEPLSQL C ) C INNER JOIN AlquilerPLSQL AL ON C.ID_CLIENTE = AL.ID_CLIENTE INNER JOIN ReservaPLSQL R ON AL.ID_RESERVA = R.ID_RESERVA INNER JOIN SucursalPLSQL S ON R.ID_SUCURSAL = S.ID_SUCURSAL WHERE C.CIUDAD_RESIDENCIA = S.CIUDAD;`
+
+Esta consulta (C) selecciona la ID_CLIENTE, NOMBRE y la CIUDAD_RESIDENCIA de la tabla CLIENTEPLSQL, luego la columna CIUDAD_RESIDENCIA se obtiene utilizando la función SUBSTR para extraer la parte de la dirección hasta la primera coma. Esto asume que la dirección está estructurada de manera que la ciudad está antes de la primera coma. Posteriormente,  selecciona las columnas ID_CLIENTE, NOMBRE, CIUDAD_RESIDENCIA de la subconsulta (C) y la columna CIUDAD de la tabla SucursalPLSQL (alias S) y se utiliza la condicion INNER JOIN para combinar las tablas AlquilerPLSQL, ReservaPLSQL, y SucursalPLSQL utilizando las claves primarias y foráneas correspondientes (ID_CLIENTE, ID_RESERVA, y ID_SUCURSAL respectivamente). El resultado es que ningún cliente ha alquilado en su misma ciudad. 
+
+25. Encontrar los autos que han sido alquilados en la misma sucursal donde se realizó una reserva. `SELECT id_auto, marca, modelo FROM AutoPLSQL WHERE id_auto IN (SELECT id_auto  FROM ReservaPLSQL WHERE id_sucursal IN (SELECT id_sucursal FROM AlquilerPLSQL));`
+
+Esta consulta utiliza subconsultas anidadas para encontrar los autos que han sido alquilados en la misma sucursal donde se realizó una reserva. Se compara la sucursal de la reserva con la sucursal del alquiler. El resultado arroja un total de 986 registros que corresponde a los autos que han sido alquilados en la misma sucursal donde se realizó la reserva. 
+
+
 
 
 
