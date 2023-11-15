@@ -94,7 +94,26 @@ Esta consulta (C) selecciona la ID_CLIENTE, NOMBRE y la CIUDAD_RESIDENCIA de la 
 
 Esta consulta utiliza subconsultas anidadas para encontrar los autos que han sido alquilados en la misma sucursal donde se realizó una reserva. Se compara la sucursal de la reserva con la sucursal del alquiler. El resultado arroja un total de 986 registros que corresponde a los autos que han sido alquilados en la misma sucursal donde se realizó la reserva. 
 
+# Actualizaciones y Eliminaciones:
+26. Actualizar la dirección de un cliente específico. `UPDATE ClientePLSQL SET DIRECCION = 'AVENIDA SIEMPRE VIVA' WHERE ID_CLIENTE = '45'; ALTER TRIGGER ADMIN.TRG_UPDATE_CLIENTE ENABLE; SELECT * FROM ClientePLSQL WHERE ID_CLIENTE = '45';`
 
+Esta consulta utiliza UPDATE ClientePLSQL para actualizar datos en la tabla ClientePLSQL, se establece el nuevo valor de la columna DIRECCION a 'AVENIDA SIEMPRE VIVA' y se especifica que la actualización se aplicará solo a la fila donde el valor de la columna ID_CLIENTE sea igual a '45', para de esta forma actualizar la dirección del cliente con Id=45.
+
+27. Eliminar un auto de la tabla "Auto". `DELETE FROM AutoPLSQL WHERE ID_AUTO = '880';`
+
+Esta consulta indica que se va a realizar una operación de eliminación en la tabla llamada AutoPLSQL y agrega una condición a la instrucción de eliminación. Solo se eliminarán las filas donde el valor en la columna ID_AUTO sea igual a '880'.
+
+28. Marcar una reserva como completada actualizando la fecha de fin. `ALTER TABLE ReservaPLSQL ADD fecha_fin DATE; UPDATE ReservaPLSQL SET fecha_fin = SYSDATE WHERE id_reserva = '510';`
+ 
+Este código primero realiza una operación de alteración en la tabla llamada ReservaPLSQL, agrega una nueva columna llamada fecha_fin a la tabla. La nueva columna se define como de tipo DATE, que es apropiado para almacenar fechas y horas. Luego, se realiza una operación de actualización en la tabla ReservaPLSQL, establece el valor de la columna fecha_fin con la fecha actual, que se obtiene mediante la función SYSDATE. Esto marca la reserva como completada al actualizar la fecha de fin para la reserva 510.
+
+29. Eliminar todas las reservas realizadas por un cliente específico. `DELETE FROM ReservaPLSQL WHERE id_cliente = '423';`
+
+Esta consulta indica que se realizará una operación de eliminación en la tabla ReservaPLSQL Y especifica la condición para eliminar solo las reservas asociadas a un cliente específico, para este caso elimina las reservas realizadas por el cliente 423.
+
+30. Actualizar el año de un auto en la tabla "Auto". `UPDATE AutoPLSQL SET ANO ='2025' WHERE ID_AUTO ='45';`
+
+Esta consulta indica que se realizará una operación de actualización en la tabla llamada AutoPLSQL, se establece el valor de la columna ANO en la tabla AutoPLSQL con el valor '2025' y se especifica la condición para actualizar solo las filas que cumplan con cierta condición. En este caso, la condición es que la columna ID_AUTO sea igual a '45'.
 
 
 
