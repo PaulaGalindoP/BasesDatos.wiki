@@ -1,4 +1,4 @@
-#  EJERCICIOS SEGUNDO CICLO (31-80):
+#  EJERCICIOS SEGUNDO CICLO (31-67):
 
 31. `SELECT1.  * FROM ClientePLSQL;`
 Esta consulta selecciona todos los registros de la tabla ClientePLSQL, que contiene información sobre los clientes. Arroja como resultado 611 registros de clientes. 
