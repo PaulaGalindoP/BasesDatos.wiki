@@ -1,4 +1,4 @@
-# EJERCICIOS TERCER CICLO (81-90):
+# EJERCICIOS TERCER CICLO (68-75):
 
 68. `CREATE VIEW vista_clientes_alquilados_sucursal AS SELECT c.nombre, a.marca, a.modelo FROM ClientePLSQL c JOIN AlquilerPLSQL a ON c.id_cliente = a.id_cliente JOIN SucursalPLSQL s ON a.id_sucursal = s.id_sucursal WHERE s.nombre = 'Sucursal Central'; ` Esta consulta crea una vista que muestra el nombre del cliente y la marca y modelo del auto que alquiló en la sucursal llamada 'Sucursal Central'.
 
