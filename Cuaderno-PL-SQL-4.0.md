@@ -1,6 +1,6 @@
-# EJERCICIOS TERCER CICLO (91-100):
+# EJERCICIOS TERCER CICLO (76-87):
 
-1. `CREATE TRIGGER trg_insert_auto`
+77. `CREATE TRIGGER trg_insert_auto`
 `BEFORE INSERT ON AutoPLSQL`
 `FOR EACH ROW`
 `BEGIN`
@@ -12,7 +12,7 @@
 
 Esta consulta crea un trigger llamado trg_insert_auto, que se activará antes de realizar una inserción en la tabla AutoPLSQL. Esta diseñado para actualizar el número de autos disponibles cada vez que se inserta un nuevo registro en la tabla.
 
-1. `CREATE TRIGGER trg_delete_auto`
+78. `CREATE TRIGGER trg_delete_auto`
 `BEFORE DELETE ON AutoPLSQL`
 `FOR EACH ROW`
 `BEGIN`
@@ -24,7 +24,7 @@ Esta consulta crea un trigger llamado trg_insert_auto, que se activará antes de
 
 Esta consulta crea un trigger llamado trg_delete_auto, que se activará antes de realizar una eliminación en la tabla AutoPLSQL. Esta diseñado para  actualizar el número de autos disponibles cada vez que se elimina un registro de la tabla.
 
-1. `CREAT1. E TRIGGER trg_update_auto`
+79. `CREAT1. E TRIGGER trg_update_auto`
 `BEFORE UPDATE ON AutoPLSQL`
 `FOR EACH ROW`
 `BEGIN`
@@ -38,7 +38,7 @@ Esta consulta crea un trigger llamado trg_delete_auto, que se activará antes de
 
 Esta consulta crea el trigger llamado trg_update_auto, que se activará antes de realizar una actualización en la tabla AutoPLSQL. Esta diseñado para actualizar el número de autos disponibles cada vez que se modifica la columna numero_disponibles en un registro de la tabla.
 
-1. `CREATE TRIGGER trg_insert_cliente`
+80. `CREATE TRIGGER trg_insert_cliente`
 `BEFORE INSERT ON ClientePLSQL`
 `FOR EACH ROW`
 `BEGIN`
@@ -50,7 +50,7 @@ Esta consulta crea el trigger llamado trg_update_auto, que se activará antes de
 Esta consulta crea el trigger llamado trg_insert_cliente, se activará antes de realizar una inserción en la tabla ClientePLSQL. Esta diseñado para 
  actualizar el número total de clientes cada vez que se inserta un nuevo registro en la tabla.
 
-1. `CREATE TRIGGER trg_1. delete_cliente`
+81. `CREATE TRIGGER trg_1. delete_cliente`
 `BEFORE DELETE ON ClientePLSQL`
 `FOR EACH ROW`
 `BEGIN`
@@ -61,7 +61,7 @@ Esta consulta crea el trigger llamado trg_insert_cliente, se activará antes de 
 
 Esta consulta crea un trigger llamado trg_delete_cliente, se activará antes de realizar una eliminación en la tabla ClientePLSQL. Esta diseñado para actualizar el número total de clientes cada vez que se elimina un registro de la tabla.
 
-1. `CREATE TRIGGER trg_update_cliente`
+82. `CREATE TRIGGER trg_update_cliente`
 `BEFORE UPDATE ON ClientePLSQL`
 `FOR EACH ROW`
 `BEGIN`
@@ -75,7 +75,7 @@ Esta consulta crea un trigger llamado trg_delete_cliente, se activará antes de 
 
 Esta consulta crea un trigger llamado trg_update_cliente, se activará antes de realizar una actualización en la tabla ClientePLSQL. Esta diseñado para actualizar el número de alquileres cada vez que se modifica la columna numero_alquileres en un registro de la tabla.
 
-1. `CREATE PROCEDURE proc_calcular_precio_alquiler`
+83. `CREATE PROCEDURE proc_calcular_precio_alquiler`
 `(`
   `IN id_alquiler INT,`
   `IN id_auto INT,`
@@ -97,7 +97,7 @@ Esta consulta crea un trigger llamado trg_update_cliente, se activará antes de 
 
 Esta consulta crea un procedimiento almacenadollamado proc_calcular_precio_alquiler, que calcula el precio de un alquiler basado en el precio base de un auto y la duración del alquiler.
 
-1. `CREATE PROCEDURE proc_listar_alquileres_cliente`
+84. `CREATE PROCEDURE proc_listar_alquileres_cliente`
 `(`
   `IN id_cliente INT`
 `)`
@@ -111,7 +111,7 @@ Esta consulta crea un procedimiento almacenadollamado proc_calcular_precio_alqui
 
 Esta consulta crea un procedimiento almacenado llamado proc_listar_alquileres_cliente. Este procedimiento tiene como objetivo listar los alquileres asociados a un cliente específico, utilizando el id_cliente proporcionado como parámetro de entrada.
 
-1. `CREATE PROCEDURE proc_listar_autos_sucursal`
+85. `CREATE PROCEDURE proc_listar_autos_sucursal`
 `(`
   `IN id_sucursal INT`
 `)`
@@ -125,7 +125,7 @@ Esta consulta crea un procedimiento almacenado llamado proc_listar_alquileres_cl
 
 Esta consulta crea procedimiento almacenado llamado proc_listar_autos_sucursal. Este procedimiento tiene como objetivo listar los autos asociados a una sucursal específica, utilizando el id_sucursal proporcionado como parámetro de entrada.
 
-1. `CREATE PROCEDURE proc_agregar_auto`
+86. `CREATE PROCEDURE proc_agregar_auto`
 `(`
   `IN marca VARCHAR(255),`
   `IN modelo VARCHAR(255),`
@@ -141,7 +141,7 @@ Esta consulta crea procedimiento almacenado llamado proc_listar_autos_sucursal. 
 
 Esta consulta crea un procedimiento almacenado llamado proc_agregar_auto. Este procedimiento tiene como objetivo agregar un nuevo registro de auto a la tabla AutoPLSQL utilizando los parámetros de entrada proporcionados.
 
-1. `CREATE PROCEDURE proc_eliminar_auto`
+87. `CREATE PROCEDURE proc_eliminar_auto`
 `(`
   `IN id_auto INT`
 `)`
